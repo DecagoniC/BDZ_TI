@@ -1,0 +1,47 @@
+<section class="workspace">
+  <div class="section-heading">
+    <p class="eyebrow">Задание 2</p>
+    <h1>Протокол RSA</h1>
+    <p>
+      Введите простые числа вручную или сгенерируйте демонстрационную пару.
+      Затем зашифруйте сообщение и проверьте результат дешифрования.
+    </p>
+  </div>
+
+  <div class="layout">
+    <form class="panel form" method="post" action="/rsa">
+      <div class="two-columns">
+        <label>
+          Простое число p
+          <input name="p" type="number" min="257" step="1" value="$p" />
+        </label>
+        <label>
+          Простое число q
+          <input name="q" type="number" min="257" step="1" value="$q" />
+        </label>
+      </div>
+      <label>
+        Открытая экспонента e
+        <input name="e" type="number" min="3" step="2" value="$e" />
+      </label>
+      <label>
+        Сообщение
+        <textarea name="message" rows="5">$message</textarea>
+      </label>
+      <div class="button-row">
+        <button class="button button--secondary" name="action" value="generate" type="submit">
+          Сгенерировать p и q
+        </button>
+        <button class="button button--primary" name="action" value="run" type="submit">
+          Зашифровать и расшифровать
+        </button>
+      </div>
+      <p class="hint">
+        Это учебная реализация. Для реальной защиты нужны большие ключи, padding и
+        проверенные криптографические библиотеки.
+      </p>
+    </form>
+
+    <aside class="panel">$result</aside>
+  </div>
+</section>

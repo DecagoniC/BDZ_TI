@@ -1,0 +1,40 @@
+<section class="workspace">
+  <div class="section-heading">
+    <p class="eyebrow">Задание 1</p>
+    <h1>Пропускная способность линии связи</h1>
+    <p>
+      Линия передает N двоичных сигналов в единицу времени. Вероятность P означает
+      замену сигнала на противоположный, M - нераспознаваемое искажение.
+    </p>
+  </div>
+
+  <div class="layout">
+    <form class="panel form" method="post" action="/channel">
+      <label>
+        Количество сигналов N в единицу времени
+        <input name="n" type="number" min="0" step="1" value="$n" />
+      </label>
+      <label>
+        Вероятность замены P
+        <input name="p" type="number" min="0" max="1" step="0.001" value="$p" />
+      </label>
+      <label>
+        Вероятность нераспознаваемого искажения M
+        <input name="m" type="number" min="0" max="1" step="0.001" value="$m" />
+      </label>
+      <button class="button button--primary" type="submit">Рассчитать</button>
+      <p class="hint">Условие корректности модели: P + M ≤ 1.</p>
+    </form>
+
+    <aside class="panel">$result</aside>
+  </div>
+
+  <article class="panel theory">
+    <h2>Формула</h2>
+    <code>C = N · (1 - M) · (1 - H₂(P / (1 - M)))</code>
+    <p>
+      H₂(x) = -x log₂(x) - (1 - x) log₂(1 - x). Если M = 1, все сигналы
+      стираются и пропускная способность равна нулю.
+    </p>
+  </article>
+</section>
