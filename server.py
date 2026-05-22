@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent
 TEMPLATES = ROOT / "templates"
-HOST = "127.0.0.1"
+HOST = "0.0.0.0"
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
 
 
